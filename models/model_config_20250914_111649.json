@@ -1,0 +1,30 @@
+{
+  "best_model_type": "city_specific_avg",
+  "best_model_file": "best_model_20250914_111649.joblib",
+  "features": [
+    "weather_encoded",
+    "weekday",
+    "quarter",
+    "is_holiday",
+    "temperature",
+    "humidity",
+    "dayofweek",
+    "month",
+    "is_weekend",
+    "sales_lag_1",
+    "current_inventory",
+    "sales_lag_3",
+    "max_capacity",
+    "min_threshold",
+    "sales_lag_14"
+  ],
+  "performance": {
+    "model_type": "city_specific_avg",
+    "test_mape": 0.19983474800351794,
+    "test_r2": 0.49894538162784136,
+    "cv_mape": 0.19983474800351794
+  },
+  "timestamp": "20250914_111649",
+  "model_version": "2.0",
+  "description": "重新训练的优化模型"
+}

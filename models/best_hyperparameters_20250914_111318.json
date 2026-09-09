@@ -1,0 +1,167 @@
+{
+  "best_global_params": {
+    "n_estimators": 300,
+    "min_samples_split": 5,
+    "min_samples_leaf": 8,
+    "max_features": 0.5,
+    "max_depth": 10,
+    "bootstrap": true
+  },
+  "city_specific_params": {
+    "娄底市": {
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 5,
+        "min_samples_split": 10,
+        "n_estimators": 150
+      },
+      "best_score": 0.28391421019694935,
+      "data_size": 731,
+      "optimization_method": "city_specific"
+    },
+    "岳阳市": {
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 2,
+        "min_samples_split": 5,
+        "n_estimators": 50
+      },
+      "best_score": 0.23058219257055956,
+      "data_size": 731,
+      "optimization_method": "city_specific"
+    },
+    "常德市": {
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 5,
+        "min_samples_split": 2,
+        "n_estimators": 50
+      },
+      "best_score": 0.21015993608966746,
+      "data_size": 731,
+      "optimization_method": "city_specific"
+    },
+    "张家界市": {
+      "params": {
+        "max_depth": 5,
+        "min_samples_leaf": 2,
+        "min_samples_split": 10,
+        "n_estimators": 100
+      },
+      "best_score": 0.2432989938542693,
+      "data_size": 731,
+      "optimization_method": "city_specific"
+    },
+    "怀化市": {
+      "params": {
+        "max_depth": 10,
+        "min_samples_leaf": 5,
+        "min_samples_split": 2,
+        "n_estimators": 50
+      },
+      "best_score": 0.2099715609939563,
+      "data_size": 731,
+      "optimization_method": "city_specific"
+    },
+    "株洲市": {
+      "params": {
+        "max_depth": 10,
+        "min_samples_leaf": 5,
+        "min_samples_split": 2,
+        "n_estimators": 50
+      },
+      "best_score": 0.19419164367238542,
+      "data_size": 731,
+      "optimization_method": "city_specific"
+    },
+    "永州市": {
+      "params": {
+        "max_depth": 10,
+        "min_samples_leaf": 5,
+        "min_samples_split": 2,
+        "n_estimators": 50
+      },
+      "best_score": 0.2207676679616096,
+      "data_size": 731,
+      "optimization_method": "city_specific"
+    },
+    "湘潭市": {
+      "params": {
+        "max_depth": 10,
+        "min_samples_leaf": 5,
+        "min_samples_split": 5,
+        "n_estimators": 100
+      },
+      "best_score": 0.20411961665683878,
+      "data_size": 731,
+      "optimization_method": "city_specific"
+    },
+    "湘西州": {
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 5,
+        "min_samples_split": 2,
+        "n_estimators": 100
+      },
+      "best_score": 0.20745665328267313,
+      "data_size": 731,
+      "optimization_method": "city_specific"
+    },
+    "益阳市": {
+      "params": {
+        "max_depth": 10,
+        "min_samples_leaf": 2,
+        "min_samples_split": 10,
+        "n_estimators": 100
+      },
+      "best_score": 0.22169012220978312,
+      "data_size": 731,
+      "optimization_method": "city_specific"
+    },
+    "衡阳市": {
+      "params": {
+        "max_depth": 5,
+        "min_samples_leaf": 1,
+        "min_samples_split": 10,
+        "n_estimators": 50
+      },
+      "best_score": 0.21463352387455018,
+      "data_size": 731,
+      "optimization_method": "city_specific"
+    },
+    "邵阳市": {
+      "params": {
+        "max_depth": 10,
+        "min_samples_leaf": 2,
+        "min_samples_split": 10,
+        "n_estimators": 50
+      },
+      "best_score": 0.22386779633415768,
+      "data_size": 731,
+      "optimization_method": "city_specific"
+    },
+    "郴州市": {
+      "params": {
+        "max_depth": 5,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "n_estimators": 50
+      },
+      "best_score": 0.21544323581228708,
+      "data_size": 731,
+      "optimization_method": "city_specific"
+    },
+    "长沙市": {
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 2,
+        "min_samples_split": 5,
+        "n_estimators": 150
+      },
+      "best_score": 0.18679173453028083,
+      "data_size": 731,
+      "optimization_method": "city_specific"
+    }
+  },
+  "optimization_timestamp": "20250914_111318"
+}

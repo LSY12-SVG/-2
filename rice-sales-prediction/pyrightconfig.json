@@ -1,0 +1,26 @@
+{
+    "include": [
+        "src",
+        "."
+    ],
+    "exclude": [
+        "**/__pycache__",
+        ".venv",
+        ".mypy_cache",
+        "build",
+        "dist"
+    ],
+    "venvPath": ".",
+    "venv": ".venv",
+    "pythonVersion": "3.8",
+    "pythonPlatform": "Windows",
+    "typeCheckingMode": "basic",
+    "useLibraryCodeForTypes": true,
+    "reportMissingImports": "warning",
+    "reportMissingTypeStubs": "none",
+    "reportUnknownParameterType": "none",
+    "reportUnknownArgumentType": "none",
+    "reportUnknownLambdaType": "none",
+    "reportUnknownVariableType": "none",
+    "reportUnknownMemberType": "none"
+}

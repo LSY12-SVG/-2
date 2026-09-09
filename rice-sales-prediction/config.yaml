@@ -1,0 +1,261 @@
+# 项目配置文件
+project:
+  name: "大米销量预测与调配优化系统"
+  version: "1.0.0"
+  description: "基于Prophet模型的湖南省大米销量预测和调配优化系统"
+
+# 数据配置
+data:
+  # 历史销售数据路径
+  sales_data_path: "data/sales_history.csv"
+  # 库存数据路径
+  inventory_data_path: "data/inventory.csv"
+  # 城市信息数据路径
+  cities_data_path: "data/hunan_cities.csv"
+  # 节假日数据路径
+  holidays_data_path: "data/holidays.csv"
+
+# Prophet模型配置
+prophet:
+  # 预测天数
+  forecast_days: 7
+  # 季节性设置
+  yearly_seasonality: true
+  weekly_seasonality: true
+  daily_seasonality: false
+  # 增长模式
+  growth: "linear"
+  # 不确定性区间
+  interval_width: 0.8
+  # 变点检测
+  changepoint_prior_scale: 0.05
+  seasonality_prior_scale: 10.0
+
+# 和风天气API配置
+weather:
+  # 和风天气API密钥（需要用户自行申请）
+  # 申请地址：https://dev.qweather.com/
+  api_key: "48255428ef26478d8e1cfcebd391ed79"
+  # API基础URL
+  base_url: "https://me36x7tcn9.re.qweatherapi.com"
+  # 请求超时时间（秒）
+  timeout: 10
+  # 是否启用天气功能
+  enabled: true
+
+# 湖南省主要城市配置
+cities:
+  - name: "长沙市"
+    code: "changsha"
+    lat: 28.2278
+    lon: 112.9388
+  - name: "株洲市"
+    code: "zhuzhou"
+    lat: 27.8274
+    lon: 113.1513
+  - name: "湘潭市"
+    code: "xiangtan"
+    lat: 27.8294
+    lon: 112.9441
+  - name: "衡阳市"
+    code: "hengyang"
+    lat: 26.8981
+    lon: 112.5719
+  - name: "邵阳市"
+    code: "shaoyang"
+    lat: 27.2418
+    lon: 111.4695
+  - name: "岳阳市"
+    code: "yueyang"
+    lat: 29.3570
+    lon: 113.1281
+  - name: "常德市"
+    code: "changde"
+    lat: 29.0319
+    lon: 111.6990
+  - name: "张家界市"
+    code: "zhangjiajie"
+    lat: 29.1248
+    lon: 110.4790
+  - name: "益阳市"
+    code: "yiyang"
+    lat: 28.5701
+    lon: 112.3550
+  - name: "郴州市"
+    code: "chenzhou"
+    lat: 25.7706
+    lon: 113.0322
+  - name: "永州市"
+    code: "yongzhou"
+    lat: 26.4204
+    lon: 111.6085
+  - name: "怀化市"
+    code: "huaihua"
+    lat: 27.5501
+    lon: 109.9989
+  - name: "娄底市"
+    code: "loudi"
+    lat: 27.7281
+    lon: 111.9936
+  - name: "湘西州"
+    code: "xiangxi"
+    lat: 28.3115
+    lon: 109.7390
+
+# 调配优化配置
+optimization:
+  # 运输成本（元/公斤/公里）
+  transport_cost_per_kg_km: 0.1
+  # 库存持有成本（元/公斤/天）
+  holding_cost_per_kg_day: 0.05
+  # 缺货成本（元/公斤）- 大幅提高以鼓励调配
+  shortage_cost_per_kg: 20.0
+  # 最小库存天数
+  min_inventory_days: 2
+  # 最大库存天数
+  max_inventory_days: 15
+  # 运输容量限制（公斤）
+  transport_capacity: 10000
+
+# 多层次集成学习配置
+advanced_ensemble:
+  # 是否启用多层次集成学习
+  enabled: true
+  # 集成策略: stacking, blending, weighted_blending, dynamic_stacking
+  strategy: "dynamic_stacking"
+  
+  # 基础模型层配置
+  base_models:
+    prophet:
+      enabled: true
+      weight: 0.3
+    xgboost:
+      enabled: true
+      weight: 0.25
+      n_estimators: 100
+      max_depth: 6
+      learning_rate: 0.1
+    lightgbm:
+      enabled: true
+      weight: 0.25
+      n_estimators: 100
+      max_depth: 6
+      learning_rate: 0.1
+    random_forest:
+      enabled: true
+      weight: 0.2
+      n_estimators: 100
+      max_depth: 8
+  
+  # 元学习器配置
+  meta_learner:
+    # Stacking交叉验证折数
+    stacking_cv: 5
+    # Blending验证集比例
+    blending_ratio: 0.2
+    # 是否使用时间序列交叉验证
+    use_time_series_cv: true
+    
+    # Ridge回归参数
+    ridge_alpha: 1.0
+    # Lasso回归参数
+    lasso_alpha: 1.0
+    # ElasticNet参数
+    elastic_net_alpha: 1.0
+    elastic_net_l1_ratio: 0.5
+    
+    # 随机森林元模型参数
+    rf_n_estimators: 50
+    rf_max_depth: 5
+    
+    # 梯度提升元模型参数
+    gb_n_estimators: 50
+    gb_max_depth: 3
+    gb_learning_rate: 0.1
+    
+    # SVR元模型参数
+    svr_kernel: "rbf"
+    svr_C: 1.0
+    svr_gamma: "scale"
+    
+    # MLP元模型参数
+    mlp_hidden_layers: [50, 25]
+    mlp_max_iter: 500
+
+# XGBoost模型配置
+xgboost:
+  n_estimators: 100
+  max_depth: 6
+  learning_rate: 0.1
+  subsample: 0.8
+  colsample_bytree: 0.8
+  random_state: 42
+
+# LightGBM模型配置
+lightgbm:
+  n_estimators: 100
+  max_depth: 6
+  learning_rate: 0.1
+  subsample: 0.8
+  colsample_bytree: 0.8
+  random_state: 42
+
+# 随机森林模型配置
+random_forest:
+  n_estimators: 100
+  max_depth: 8
+  min_samples_split: 5
+  min_samples_leaf: 2
+  random_state: 42
+
+# 日志配置
+logging:
+  level: "INFO"
+  format: "{time:YYYY-MM-DD HH:mm:ss} | {level} | {name}:{function}:{line} - {message}"
+  file: "logs/prophet_forecast.log"
+  json: false
+
+# 服务注册与配置中心（Consul）
+consul:
+  enabled: true                # 启用后将从Consul KV拉取配置并进行服务注册
+  host: "127.0.0.1"
+  port: 8500
+  config_key: "app/config.yaml"  # KV中的配置键
+  poll_interval_seconds: 15
+  registry:
+    enabled: true
+  service_name: "rice-sales-api"
+  service_id: "rice-sales-api-local"
+  service_address: "127.0.0.1"
+  service_port: 8000
+  health_url: "http://127.0.0.1:8000/health"
+  tags: ["fastapi", "health"]
+
+# 链路追踪（OpenTelemetry）
+otel:
+  enabled: false
+  # OTLP 导出地址（HTTP），例如："http://localhost:4318/v1/traces"；为空则输出到控制台
+  endpoint: ""
+  service_name: "rice-sales-api"
+
+# 错误聚合（Sentry）
+sentry:
+  enabled: false
+  dsn: ""
+  environment: "dev"
+  traces_sample_rate: 0.1
+
+# 入口速率限制（单实例内存）
+rate_limit:
+  enabled: false
+  max_requests: 60     # 每窗口最大请求数
+  window_seconds: 60   # 固定窗口秒数
+
+# 数据库配置（PostgreSQL）
+database:
+  enabled: true
+  # 临时使用 SQLite 进行测试（原 PostgreSQL 配置已注释）
+  # url: "postgresql+psycopg2://postgres:postgres@localhost:5432/rice_sales"
+  url: "sqlite:///./test_rice_sales.db"
+  pool_size: 5
+  echo: true  # 启用 SQL 日志以便调试
